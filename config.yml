@@ -1,0 +1,14 @@
+baseURL: https://moments.lab.gb0.dev
+locale: zh-Hans
+theme: moments
+pagination:
+    path: .
+    pagerSize: 20
+
+params:
+    title: "Moments"
+    signature: "A random block struggling with depression, wish to be a cyborg"
+    cover: "https://objects.portal.gb0.dev/media/860bf7b74703d8550d1dd1d42f12c415825161cf85b5b35610e9a3e96d155104.jpg"
+
+    name: "~grassblock"
+    avatar: "https://objects.portal.gb0.dev/media/0c4f707ac430db0e3ae2bd12dc578d9eb5c4e453026bdb9cf6681eb33029fd73.png"

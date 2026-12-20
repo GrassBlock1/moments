@@ -1,0 +1,39 @@
+{{- $page := .Page }}
+{{- with $page.Params.portal }}
+{{- if or .spoiler .sensitive }}
+<details>
+    <summary>{{ partial "portal/emojify.html" (.spoiler | default "敏感内容" | htmlEscape) }}</summary>
+{{- end }}
+{{- with strings.TrimSpace $.Inner }}
+    {{- $rendered := transform.Markdownify . }}
+    {{- partial "portal/emojify.html" (replace $rendered "&amp;#123;{" "&#123;{") }}
+{{- end }}
+{{- range .attachments }}
+    {{- if .unavailable }}
+        <p><a href="{{ .url }}">{{ .description }}（源站附件不可用）</a></p>
+    {{- else }}
+        {{- $file := $page.Resources.Get .file }}
+        {{- if not $file }}
+            {{- errorf "Missing Portal attachment %q in %s" .file $page.Path }}
+        {{- else }}
+            {{- $url := $file.RelPermalink }}
+            {{- if eq .type "image" }}
+                <a href="{{ $url }}"><img class="single-pic" src="{{ $url }}" alt="{{ .description }}" loading="lazy"></a>
+            {{- else if eq .type "video" }}
+                <video controls preload="none" src="{{ $url }}" style="max-width: 100%" aria-label="{{ .description }}"></video>
+            {{- else if eq .type "audio" }}
+                <audio controls preload="none" src="{{ $url }}" aria-label="{{ .description }}"></audio>
+            {{- else }}
+                <p><a href="{{ $url }}" download>{{ .description }}</a></p>
+            {{- end }}
+        {{- end }}
+    {{- end }}
+{{- end }}
+{{- with .poll }}
+    <ul>{{ range . }}<li>{{ partial "portal/emojify.html" (. | htmlEscape) }}</li>{{ end }}</ul>
+{{- end }}
+{{- if or .spoiler .sensitive }}
+</details>
+{{- end }}
+<p><a href="{{ .url }}">查看原帖</a></p>
+{{- end }}

@@ -1,0 +1,21 @@
+{{- $catalog := hugo.Data.portal_emojis -}}
+{{- if and $catalog (strings.Contains . ":") -}}
+    {{- /* Custom emoji are text tokens, not part of code, tags, or autolink URLs. */ -}}
+    {{- range findRE `(?s)<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>|<!--.*?-->|<a\b[^>]*>(?:https?://|www\.)[^<\s]+</a>|<[^>]*>|[^<]+|<` . -}}
+        {{- $text := . -}}
+        {{- if not (strings.HasPrefix $text "<") -}}
+            {{- range findRE `:[A-Za-z0-9_-]+:` $text | uniq -}}
+                {{- $token := . -}}
+                {{- with index $catalog (trim $token ":") -}}
+                    {{- with resources.Get (printf "portal-emoji/%s" .) -}}
+                        {{- $image := printf `<img class="portal-emoji" src="%s" alt="%s" loading="lazy" style="height:1.25em;width:auto;vertical-align:-.2em">` (.RelPermalink | htmlEscape) ($token | htmlEscape) -}}
+                        {{- $text = replace $text $token $image -}}
+                    {{- end -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $text | safeHTML -}}
+    {{- end -}}
+{{- else -}}
+    {{- . | safeHTML -}}
+{{- end -}}
