@@ -223,6 +223,77 @@ hr {
     }
 }
 
+/* Component: post search */
+.moment-search-nav,
+.moment-search {
+    box-sizing: border-box;
+    padding-inline: 16px;
+
+    a {
+        color: var(--link);
+    }
+}
+
+.moment-search-nav {
+    margin-bottom: 20px;
+    text-align: end;
+}
+
+.moment-search {
+    padding-bottom: 24px;
+
+    .moment-search-controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+    }
+
+    input,
+    button {
+        border: 1px solid var(--muted-text);
+        border-radius: 6px;
+        color: var(--text);
+        font: inherit;
+        padding: 8px 12px;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        background: var(--surface);
+    }
+
+    button {
+        background: var(--canvas);
+        cursor: pointer;
+    }
+
+    .moment-search-status {
+        margin-top: 12px;
+        color: var(--muted-text);
+    }
+
+    .moment-search-results {
+        padding-inline-start: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    li {
+        border-top: 1px solid var(--divider);
+        padding: 12px 0;
+    }
+
+    li p {
+        margin: 4px 0 0;
+    }
+
+    time,
+    .moment-search-tags {
+        color: var(--muted-text);
+        font-size: 0.875rem;
+    }
+}
+
 /* Component: pagination */
 .pagination{
     display: flex;

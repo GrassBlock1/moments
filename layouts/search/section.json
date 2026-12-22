@@ -1,0 +1,12 @@
+{{- $posts := slice -}}
+{{- range (where .Site.RegularPages "Section" "moments").ByDate.Reverse -}}
+    {{- $body := .Content | replaceRE `(?i)</?(?:br|blockquote|div|h[1-6]|li|p|pre|summary|td|th)\b[^>]*>` " " | plainify | htmlUnescape -}}
+    {{- $body = replaceRE `[\s\p{Z}]+` " " $body | strings.TrimSpace -}}
+    {{- $concealed := false -}}
+    {{- with .Params.portal -}}
+        {{- $body = strings.TrimSuffix "查看原帖" $body | strings.TrimSpace -}}
+        {{- $concealed = or .sensitive (ne .spoiler "") -}}
+    {{- end -}}
+    {{- $posts = $posts | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02") "body" $body "tags" (.Params.tags | default (slice)) "concealed" $concealed) -}}
+{{- end -}}
+{{- $posts | jsonify -}}

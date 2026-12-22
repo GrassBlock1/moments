@@ -1,0 +1,18 @@
+{{ define "main" }}
+    {{ $index := .OutputFormats.Get "json" }}
+    <main class="container moment-search" data-index="{{ $index.RelPermalink }}">
+        <h1>搜索帖子</h1>
+        <form role="search" aria-label="帖子全文搜索">
+            <label for="moment-query">关键词</label>
+            <div class="moment-search-controls">
+                <input id="moment-query" type="search" placeholder="例如：博客 Hugo" maxlength="200" autocomplete="off">
+                <button type="submit">搜索</button>
+            </div>
+        </form>
+        <noscript><p>开启 JavaScript 后即可在浏览器中搜索帖子。</p></noscript>
+        <p class="moment-search-status" role="status">输入关键词开始搜索。多个关键词用空格分隔。</p>
+        <ol class="moment-search-results"></ol>
+        <button class="moment-search-more" type="button" hidden>显示更多结果</button>
+    </main>
+    <script type="module" src="{{ "scripts/moment-search.js" | relURL }}"></script>
+{{ end }}

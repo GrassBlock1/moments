@@ -13,3 +13,10 @@
         <p class="signature">{{ .context.Site.Params.signature }}</p>
     </div>
 </div>
+{{ with .context.Site.GetPage "/search" }}
+    {{ if ne $.context.Path .Path }}
+        <nav class="container moment-search-nav" aria-label="帖子导航">
+            <a href="{{ .RelPermalink }}">搜索帖子</a>
+        </nav>
+    {{ end }}
+{{ end }}
