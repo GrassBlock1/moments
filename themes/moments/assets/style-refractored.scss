@@ -16,16 +16,83 @@
 @import 'scss-resources/moment-date.scss';
 
 /* ===== 2) Settings ===== */
-$dark-blue: #21365c;
-$blue: #3A6bA5;
-$gray: #919EB1;
+:root {
+    color-scheme: light;
+    --canvas: #f5f5f5;
+    --surface: #fff;
+    --text: #212529;
+    --muted-text: #6c757d;
+    --secondary-text: #808080;
+    --date-text: #8a9297;
+    --link: #0059b3;
+    --accent: #186d9c;
+    --divider: rgba(0, 0, 0, 0.1);
+    --code-bg: #e3e6e8;
+    --quote-text: #525960;
+    --quote-rule: #c8ccd0;
+    --cover-title: #6c757d;
+    --cover-signature: rgba(0, 0, 0, 0.5);
+    --cover-shadow: none;
+    --pagination-link: #21365c;
+    --list-marker: #919eb1;
+    --tag-bg: #ededed;
+    --tag-text: #132939;
+    --tag-badge: #8ea1b0;
+    --tag-count: #8ea1b0;
+    --card-bg: #f7f7f7;
+    --card-link: #17a2b8;
+    --note-text: rgba(0, 0, 0, 0.5);
+    --liked-text: #f00;
+    --back-top-bg: #d1d1d1;
+    --back-top-icon: #3a6ba5;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --canvas: #141619;
+        --surface: #1e2125;
+        --text: #e4e8ed;
+        --muted-text: #afb9c4;
+        --date-text: var(--secondary-text);
+        --secondary-text: #9daab8;
+        --link: #93c5fd;
+        --accent: #87c9f1;
+        --divider: rgba(255, 255, 255, 0.15);
+        --code-bg: #2f363e;
+        --quote-text: var(--muted-text);
+        --quote-rule: #627286;
+        --cover-title: #fff;
+        --cover-signature: #e4e8ed;
+        --cover-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.65);
+        --pagination-link: var(--link);
+        --list-marker: var(--secondary-text);
+        --tag-bg: #2c343e;
+        --tag-text: var(--text);
+        --tag-badge: #465b70;
+        --tag-count: var(--muted-text);
+        --card-bg: #272d34;
+        --card-link: #72d7e7;
+        --note-text: var(--muted-text);
+        --liked-text: #ff818b;
+        --back-top-bg: #364455;
+        --back-top-icon: var(--link);
+        --mark-text: #16191d;
+    }
+
+    mark {
+        background-color: #e8c56b;
+        color: var(--mark-text);
+    }
+}
 
 /* ===== 3) Tools ===== */
 /* reserved for mixins/functions */
 
 /* ===== 4) Base ===== */
 body{
-    background-color: #f5f5f5;
+    background-color: var(--canvas);
+    color: var(--text);
 }
 
 .pure-g [class*=pure-u]{
@@ -33,7 +100,6 @@ body{
     font-weight: normal;
     font-size: 16px;
     line-height: 24px;
-    color: rgb(33, 37, 41);
 
     code {
         font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Liberation Mono", Menlo, Monaco, Consolas, "Microsoft YaHei", monospace;
@@ -41,7 +107,7 @@ body{
 
     :not(pre) > code {
         font-size: 14px;
-        background-color: #e3e6e8;
+        background-color: var(--code-bg);
         padding: 2px 4px;
         border-radius: 3px;
     }
@@ -64,7 +130,7 @@ body{
         overflow: hidden;
         margin: 0 16px 16px 16px;
         padding: 16px 0 0 16px;
-        color: #525960;
+        color: var(--quote-text);
 
         &::before {
             content: "";
@@ -75,11 +141,11 @@ body{
             left: 0;
             width: 4px;
             border-radius: 2px;
-            background: #c8ccd0;
+            background: var(--quote-rule);
         }
 
         mark { // fix color for mark inside blockquote
-            color: inherit;
+            color: var(--mark-text, inherit);
         }
     }
 
@@ -102,7 +168,7 @@ hr {
     margin-top: 20px;
     border-width: 0;
     border-top: 1px solid;
-    border-color: rgba(0, 0, 0, 0.1);
+    border-color: var(--divider);
     clear: both
 }
 
@@ -110,7 +176,7 @@ hr {
 .page{
     max-width: 1150px;
     margin: auto;
-    background-color: white;
+    background-color: var(--surface);
 }
 
 .container{
@@ -140,9 +206,10 @@ hr {
     min-height: 200px;
     text-align: center;
     margin-bottom: 30px;
+    box-shadow: var(--cover-shadow);
 
     .site-title a{
-        color: rgb(108, 117, 125);
+        color: var(--cover-title);
         font-size: 56px;
         font-weight: 300;
         margin-bottom: 20px;
@@ -150,7 +217,7 @@ hr {
     }
 
     .signature{
-        color: rgba(0, 0, 0, 0.5);
+        color: var(--cover-signature);
         font-size: 20px;
         font-weight: 300;
     }
@@ -169,22 +236,22 @@ hr {
         padding-bottom: 10px;
 
         &.active{
-            background-color: $blue;
+            background-color: #3a6ba5;
             color: #ffffff;
         }
 
         &.disabled{
-            color: $gray;
+            color: var(--list-marker);
         }
     }
 
     a{
-        color: $dark-blue;
+        color: var(--pagination-link);
         text-decoration: none;
     }
 
     .page-link .page-item:hover{
-        background-color: #f5f5f5;
+        background-color: var(--canvas);
     }
 }
 
@@ -204,7 +271,7 @@ hr {
         padding-left: 5px;
 
         .name{
-            color:#186D9C!important;
+            color: var(--accent) !important;
             margin-bottom: 0;
             line-height: 1.1;
             font-size: 24px;
@@ -217,7 +284,7 @@ hr {
 
         .moment-signature{
             font-size: 80%;
-            color: #6c757d!important;
+            color: var(--muted-text) !important;
             white-space: nowrap;
         }
     }
@@ -230,11 +297,7 @@ hr {
 
     a {
         text-decoration: none;
-        color: #0059b3;
-
-        &:visited {
-            color: #0059b3;
-        }
+        color: var(--link);
 
         &::after {
             padding-left: 3px;
@@ -254,7 +317,7 @@ hr {
         padding-left: 5px;
 
         &::marker {
-            color: #919EB1;
+            color: var(--list-marker);
         }
     }
 
@@ -262,7 +325,7 @@ hr {
         padding-left: 5px;
 
         &::marker {
-            color: #919EB1;
+            color: var(--list-marker);
         }
     }
 }
@@ -283,8 +346,8 @@ hr {
         margin-bottom: 5px;
         border-radius: 15px;
 
-        background-color: #EDEDED;
-        color: #132939;
+        background-color: var(--tag-bg);
+        color: var(--tag-text);
 
         text-indent: -10px;
         font-size: 90%;
@@ -293,7 +356,7 @@ hr {
         &::before{
             content:"#";
             text-align: center;
-            background-color: #8EA1B0;
+            background-color: var(--tag-badge);
             color: #ffffff;
 
             padding-top: 1px;
@@ -308,7 +371,7 @@ hr {
 
         .new-tag-cnt {
             font-size: 80%;
-            color: #8EA1B0;
+            color: var(--tag-count);
         }
     }
 
@@ -388,7 +451,7 @@ hr {
     padding-bottom:10px;
     padding-top:10px;
     margin-bottom:10px;
-    background: #f7f7f7;
+    background: var(--card-bg);
 
     .link-table{
         margin-left: 10%;
@@ -401,7 +464,7 @@ hr {
     }
 
     a{
-        color:#17a2b8;
+        color: var(--card-link);
         word-wrap: break-word;
         text-decoration: none;
     }
@@ -429,11 +492,11 @@ hr {
     display: flex;
     margin-bottom: 10px;
     justify-content: space-between;
-    color:#808080;
+    color: var(--secondary-text);
 
     .note{
         font-size: 80%;
-        color: rgba(0, 0, 0, 0.5);
+        color: var(--note-text);
         margin-top: 0;
         margin-bottom: 0;
 
@@ -445,6 +508,14 @@ hr {
     .like-btn {
         &:hover {
             cursor: pointer;
+        }
+
+        .fa-heart {
+            transition: color 0.4s;
+
+            &.is-liked {
+                color: var(--liked-text);
+            }
         }
     }
 
@@ -461,15 +532,15 @@ hr {
 .footer {
     padding-top: 20px;
     padding-bottom: 30px;
-    background-color: #f5f5f5;
+    background-color: var(--canvas);
 
-    color: #6c757d !important;
+    color: var(--muted-text) !important;
     text-align: center;
     font-size: 95%;
 
     a{
         text-decoration: underline !important;
-        color:#6c757d !important;
+        color: var(--muted-text) !important;
     }
 }
 
@@ -484,8 +555,8 @@ hr {
     border: none;
     outline: none;
 
-    background-color: #d1d1d1;
-    color: #3a6ba5;
+    background-color: var(--back-top-bg);
+    color: var(--back-top-icon);
 
     opacity: 0.85;
 

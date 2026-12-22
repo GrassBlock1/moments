@@ -2,6 +2,7 @@
 
 ## dev 最新开发版
 
+- Feature: 主题自动跟随系统的浅色或深色外观，切换时无需刷新页面
 - Feature: 新增 `countdown-day` shortcode，支持倒数日/纪念日显示功能
 - Feautre: tag样式，在tag标签后面，可以显示该tag下moment的数量，以及当前moment在tag下moment中的序数k
 - Feature: 加入tag过滤页面，显示某一个标签下所有moment，点击moment中的tag标签即可进入汇总页面

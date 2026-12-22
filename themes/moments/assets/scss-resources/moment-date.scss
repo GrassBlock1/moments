@@ -40,7 +40,7 @@
 
     .moment-date__year-month {
         margin-top: 5px;
-        color: #8a9297;
+        color: var(--date-text);
         font-size: 14px;
         line-height: 1;
         white-space: nowrap;
@@ -48,7 +48,7 @@
 
     .moment-date__weekday {
         margin-top: 5px;
-        color: #8a9297;
+        color: var(--date-text);
         font-size: 13px;
         line-height: 1;
     }

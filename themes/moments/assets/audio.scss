@@ -74,3 +74,28 @@
     font-size: 36px;
 }
 
+@media (prefers-color-scheme: dark) {
+    .audio-player {
+        background-color: var(--card-bg);
+    }
+
+    .music_title {
+        color: var(--text);
+    }
+
+    .music_duration {
+        color: var(--muted-text);
+    }
+
+    .music_progress {
+        background-color: var(--quote-rule);
+    }
+
+    .progress_inplay {
+        background-color: var(--link);
+    }
+
+    .audio-player .fas {
+        color: var(--link);
+    }
+}

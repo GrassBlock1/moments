@@ -71,3 +71,31 @@
         }
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    .countdown-day {
+        background: var(--card-bg);
+
+        .memorial-header {
+            background: linear-gradient(135deg, #195897, #174676);
+
+            &.past {
+                background: linear-gradient(135deg, #915009, #783c08);
+            }
+        }
+
+        .memorial-counter {
+            background: var(--canvas);
+        }
+
+        .counter-number {
+            color: var(--text);
+        }
+
+        .memorial-footer {
+            background: var(--card-bg);
+            color: var(--muted-text);
+            border-color: var(--divider);
+        }
+    }
+}

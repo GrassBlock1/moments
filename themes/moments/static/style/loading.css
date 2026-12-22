@@ -58,3 +58,9 @@
     transform: translate(24px, 0);
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  .lds-ellipsis div {
+    background: var(--secondary-text);
+  }
+}
